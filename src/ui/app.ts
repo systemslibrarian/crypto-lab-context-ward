@@ -325,6 +325,10 @@ function verificationPanel(result: VerifyResult, agent: AgentRun, total: number)
     verdictNode,
     el('ul', { class: 'ward-checks' }, checkItems),
     el('p', { class: 'ward-hash' }, [`head H_n = ${short(result.head)}…`]),
+    el('p', { class: 'ward-note' }, [
+      'These checks cover the supplied segments. Completeness requires independent evidence, ' +
+      'such as a trusted final head and expected segment count or an authenticated end marker.',
+    ]),
   ])
 }
 

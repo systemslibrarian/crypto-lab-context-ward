@@ -72,7 +72,7 @@ avoid.
    a **compromised-host** control that derives `K_system` from `K_session` and
    mints a valid `system` tag. Every seal verifies. The one thing the attacker
    cannot do is re-sign the tool attestation.
-7. **Chain and session binding** — reorder, drop, corrupt the `prev` link, claim
+7. **Chain and session binding** — reorder, remove an interior segment, corrupt the `prev` link, claim
    protocol v2. Each produces its own named failure, never a generic "invalid".
 8. **What the crypto does not buy you** — the climax, and reachable straight
    from the demo path.
@@ -120,12 +120,17 @@ Failures the exhibit names specifically, each with its own tamper control:
 | `V_REJECTED`       | unsupported protocol version, refused before any cryptography runs |
 | `MALFORMED`        | structurally invalid envelope                                      |
 | `SESSION_MISMATCH` | a segment from another conversation                                |
-| `SEQ_GAP`          | something dropped, duplicated or reordered                         |
+| `SEQ_GAP`          | the supplied sequence numbers do not progress consecutively from zero |
 | `CHAIN_BREAK`      | the `prev` link disagrees with the recomputed `H_(n-1)`            |
 | `ROLE_MISMATCH`    | sealed as one role, presented as another                           |
 | `BAD_TAG`          | the seal no longer covers this content                             |
 | `BAD_SIGNATURE`    | the tool attestation does not verify                               |
 | `UNPINNED_TOOL`    | signed by a key the agent never pinned                             |
+
+The verifier checks the segments presented. Establishing completeness requires
+independent evidence, such as a trusted final head and expected segment count
+or an authenticated end marker. The recomputed head is a description of the
+supplied transcript.
 
 And the failures it **cannot** name, because there is nothing structurally wrong
 with them: hostile content in a correctly signed segment, a compromised host

@@ -112,6 +112,22 @@ async function selectAct(page: Page, label: string): Promise<void> {
 // ---------------------------------------------------------------------------
 
 test.describe('the page tells the truth', () => {
+  test('the supplied chain verifies without claiming transcript completeness', async ({ page }) => {
+    await gotoWithReducedMotion(page)
+    await waitForApp(page)
+    await selectAct(page, '7')
+
+    const transcript = await rawTranscript(page)
+    expect(transcript.segments).toHaveLength(4)
+    await expect(page.locator('#app .ward-verdict-label')).toHaveText('VERIFIED')
+    await expect(page.getByText('Supplied seq 0 through 3 are consecutive.')).toBeVisible()
+    await expect(page.locator('#app .ward-hash')).toContainText(headOf(transcript.segments).slice(0, 12))
+    await expect(page.getByText('These checks cover the supplied segments.', { exact: false }))
+      .toContainText('Completeness requires independent evidence')
+    await expect(page.getByText('Whether the supplied transcript reaches the intended end', { exact: false }))
+      .toBeVisible()
+  })
+
   test('the printed chain head re-derives from the page’s own raw transcript', async ({ page }) => {
     await gotoWithReducedMotion(page)
     await waitForApp(page)

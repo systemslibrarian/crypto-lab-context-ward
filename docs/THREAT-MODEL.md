@@ -43,9 +43,11 @@ tool's pinned key. A segment without one carries no such claim, and the panel
 says so rather than leaving the absence to be inferred.
 
 ### Ordering and completeness
-`seq` is covered by the leaf and the chain binds each segment to its
-predecessor. Reordering, dropping and duplicating segments are all detected and
-individually named.
+`seq` is covered by the leaf and the chain binds each supplied segment to its
+predecessor. The verifier detects gaps within the supplied sequence and computes
+its head. Verify a trusted final head and expected segment count, or an
+authenticated end marker, to establish completeness. As a separate protocol
+example, RFC 9162 §§4.9–4.10 signs a tree head containing both its root and size.
 
 ### Replay and cross-session splicing
 Tool signatures cover `session` and `seq`. A validly signed segment from another

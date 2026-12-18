@@ -475,14 +475,12 @@ export async function buildActs(): Promise<Act[]> {
     question: 'What happens to the shape of the transcript itself?',
     source: null,
     intro:
-      'The chain does not only fix content, it fixes order and membership. Each control below ' +
-      'attacks the structure rather than the bytes, and each produces its own named failure ' +
-      'rather than a generic “invalid”.',
+      'The chain binds each supplied segment to the preceding segments. The controls below ' +
+      'change the supplied sequence or envelope version and show the corresponding check.',
     establishes:
-      'Ordering, completeness and session binding. A transcript is a sequence, and the sequence ' +
-      'is as authenticated as the segments in it.',
+      'Ordering, continuity and session binding for the supplied segments.',
     doesNotEstablish:
-      'That a correctly-ordered, complete, correctly-bound transcript contains anything true.',
+      'Whether the supplied transcript reaches the intended end, or whether its contents are true.',
     verdict: 'clean',
     task: TASK_TICKETS,
     focus: 3,

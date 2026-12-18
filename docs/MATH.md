@@ -249,8 +249,10 @@ Verification stops at the offending segment.
 `envelope.session != transcript.session`.
 
 ### 7.4 `SEQ_GAP`
-`envelope.seq != expected_seq`. Covers dropped segments, duplicated segments and
-reorderings alike; the detail string names both the expected and the found value.
+`envelope.seq != expected_seq`. The detail names the expected and supplied
+values when an envelope breaks the sequence. The verifier has no independently
+trusted endpoint. Pair a trusted final head with the expected segment count,
+or verify an authenticated end marker, to establish completeness.
 
 ### 7.5 `CHAIN_BREAK`
 `envelope.prev != hex(H_(n-1))`, where `H_(n-1)` is the verifier's own

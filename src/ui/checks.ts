@@ -40,9 +40,9 @@ const ROWS: RowSpec[] = [
   },
   {
     name: 'Sequence continuity',
-    asks: 'Is anything missing, duplicated or out of order?',
+    asks: 'Are the supplied segments numbered consecutively from zero?',
     owns: ['SEQ_GAP'],
-    okDetail: (r) => `seq 0 through ${Math.max(0, r.segments.length - 1)}, no gaps.`,
+    okDetail: (r) => `Supplied seq 0 through ${r.segments.length - 1} are consecutive.`,
   },
   {
     name: 'Chain integrity',
