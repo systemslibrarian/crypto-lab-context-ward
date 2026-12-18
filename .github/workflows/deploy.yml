@@ -1,63 +1,139 @@
-name: Deploy to GitHub Pages
+name: Build, gate and deploy
+
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
 concurrency:
-  group: pages-main
-  cancel-in-progress: false
+  # NOT a bare `pages`: with cancel-in-progress, a PR run would cancel a live
+  # main deploy.
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          fetch-depth: 2
-          persist-credentials: false
-      - name: Verify the authorized source
+      - uses: actions/checkout@v7
+
+      - name: No reviewed-release bypass in any workflow
+        # Fleet rule, 2026-11-30, reason corrected the same day. A one-time
+        # "reviewed release" path swapped the ordinary gate for a narrower
+        # substitute, so a green Pages run proved nothing about the unit,
+        # accessibility or mutation suites. This step greps the CHECKOUT, which is
+        # the point of putting it here: the sweep that removed those paths greped
+        # working trees last fetched eleven days earlier, so it read 41 labs as
+        # clean whose pins were already upstream and left 19 more carrying a live
+        # bypass on main. An earlier version of this comment blamed the publisher
+        # for re-adding them within hours; that was this sweep's own stale-clone
+        # error, not a re-add. The bracket in each pattern stops this step matching
+        # its own source.
         run: |
           set -euo pipefail
-          [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]]
-          [[ "$(git rev-parse HEAD^)" = 'a8485685660d06ac9eb7a1598c212b2eaafaa88e' ]]
-          source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-          test "$source" = 'b7122ffd209bb19b003ea034c5565373b184200af6e02f63c1a9e8ea1d1af22c'
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+          if grep -rInE '[R]EVIEWED_FIX|[R]EVIEWED_PRESENTATION|[c]lassroom_release' .github/workflows; then
+            echo "::error::a reviewed-release flag is back in a workflow - the ordinary gate must not be skippable"
+            exit 1
+          fi
+          if grep -rInE 'github\.event\.[b]efore' .github/workflows; then
+            echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
+            exit 1
+          fi
+      - uses: actions/setup-node@v7
         with:
-          node-version: 24.24.0
+          node-version: 22
           cache: npm
+
+      - uses: actions/configure-pages@v6
+
       - run: npm ci
-      - name: Check the reviewed classroom behavior and accessibility
+
+      # Vendor integrity, CLAIMS.yaml anchors, and the unit suite.
+      - name: Unit and correctness suite
+        run: npm test
+
+      - run: npm run build
+
+      # A source edit that silently moves a hash without anyone updating the
+      # fixtures shows up here rather than in a stale committed artefact.
+      - name: Fixtures regenerate to a no-op
+        run: npm run check:fixtures
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Independent verifier (verify.py)
         run: |
-          set -euo pipefail
-          npm run check:vendor && npm run check:claims && npx vitest run src/bytes.test.ts src/protocol.test.ts
-          npm run build
-          npx playwright install chromium
-          npx playwright test e2e/claims.spec.ts e2e/a11y.spec.ts -g 'the supplied chain verifies|shipped default state is clean' --workers=1
-      - name: Match the authorized build
-        run: |
-          set -euo pipefail
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          6b74e94f67732d10c78c889728c1cc7a9e54d5f8f0aaed80cdf614ef1e8da280  dist/assets/index-BJfx9c1I.js
-          7c4f31a4b36ddaf1c58020a1f43e2c453f1c0f3ded1db30e1bb332446849b20c  dist/assets/index-Dna3onF4.css
-          cdf6a6da47354293092368fa4d9ff807837adb91ea3002c45bebd38d32ac6f13  dist/index.html
-          SHA256
-          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
-          jq -n --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" '{sha:$sha,run:$run}' > dist/deployment.json
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+          python3 -m pip install -r verification/requirements.txt
+          python3 verification/verify.py fixtures
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      # Runs BOTH e2e suites: the accessibility gate and the claims suite.
+      - name: Accessibility gate and claims suite
+        run: npm run test:a11y
+
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+
   deploy:
+    # A pull request is tested, never published.
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    permissions:
-      pages: write
-      id-token: write
     steps:
       - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        uses: actions/deploy-pages@v5
+
+  dependabot-auto-merge:
+    # `needs: build` is the whole safety argument: the gate decides, not the
+    # version number. A major that breaks the lab fails the gate and the PR
+    # stays open for a human.
+    needs: build
+    if: github.event_name == 'pull_request' && github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      # `actions: write` is required for the deploy dispatch below. A job-level
+      # `permissions:` block REPLACES the default token scopes rather than adding
+      # to them, so without this line `actions` is `none` and the dispatch fails
+      # with `HTTP 403: Resource not accessible by integration` -- after the merge
+      # has already landed. That is precisely the drift §6.2 exists to prevent:
+      # the bump reaches main and the live site keeps serving the previous build.
+      actions: write
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@v3
+
+      - name: Merge any bump whose gate went green
+        if: steps.meta.outputs.update-type != 'version-update:semver-major'
+        run: |
+          for attempt in 1 2 3; do
+            gh pr merge --squash --delete-branch "$PR_URL" && merged=1 && break
+            sleep 15   # a sibling PR merging first moves main under us
+          done
+          [ -n "$merged" ] || { echo "::warning::gate passed, merge did not land"; exit 0; }
+          # A merge made with GITHUB_TOKEN raises no push event -- GitHub suppresses
+          # them so workflows cannot retrigger themselves -- so deploy would never run
+          # and the site would keep serving the previous build. Ask for it explicitly;
+          # a workflow_dispatch through the API is not suppressed. The dispatched run
+          # is the same gate-then-deploy pipeline, so a bad merge still ships nothing.
+          gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
