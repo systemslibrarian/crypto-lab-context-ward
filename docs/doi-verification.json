@@ -57,9 +57,8 @@
       "crossrefPages": null,
       "officialSource": "https://www.rfc-editor.org/info/rfc2104",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC2104",
-      "catalogId": null,
-      "catalogRowAtCheck": null,
-      "catalogIdentityStatus": "Lookup pending: shared Sheets read quota prevented the catalog search; DOI metadata verified independently.",
+      "catalogId": "CL20103",
+      "catalogRowAtCheck": 44903,
       "citation": "H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997."
     }
   ]

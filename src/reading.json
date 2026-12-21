@@ -18,7 +18,7 @@
   {
     "doi": "10.17487/RFC2104",
     "citation": "H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997.",
-    "catalogId": null,
+    "catalogId": "CL20103",
     "checkedUtc": "2026-12-21",
     "label": "HMAC construction",
     "note": "The keyed-hash authentication construction used with SHA-256."
