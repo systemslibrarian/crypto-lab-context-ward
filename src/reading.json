@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Ed25519 signatures",
+    "citation": "S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017.",
+    "doi": "10.17487/RFC8032",
+    "catalogId": "CL18623",
+    "checkedUtc": "2026-12-21",
+    "note": "The function reference for the signed envelopes."
+  },
+  {
+    "label": "HKDF derivation",
+    "citation": "Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010.",
+    "doi": "10.17487/RFC5869",
+    "catalogId": "CL18604",
+    "checkedUtc": "2026-12-21",
+    "note": "The extract-and-expand KDF used to derive purpose-specific keys."
+  },
+  {
+    "doi": "10.17487/RFC2104",
+    "citation": "H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "label": "HMAC construction",
+    "note": "The keyed-hash authentication construction used with SHA-256."
+  }
+]

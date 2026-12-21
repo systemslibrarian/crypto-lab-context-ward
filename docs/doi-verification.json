@@ -1,0 +1,66 @@
+{
+  "checkedUtc": "2026-12-21T13:09:02.017680+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL18623",
+      "catalogRowAtCheck": 43656,
+      "doi": "10.17487/RFC8032",
+      "crossrefDoi": "10.17487/rfc8032",
+      "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
+      "authors": [
+        "S. Josefsson",
+        "I. Liusvaara"
+      ],
+      "year": 2017,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc8032",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8032"
+    },
+    {
+      "catalogId": "CL18604",
+      "catalogRowAtCheck": 43637,
+      "doi": "10.17487/RFC5869",
+      "crossrefDoi": "10.17487/rfc5869",
+      "title": [
+        "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)"
+      ],
+      "subtitle": [],
+      "authors": [
+        "H. Krawczyk",
+        "P. Eronen"
+      ],
+      "editors": [],
+      "year": 2010,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc5869",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC5869",
+      "note": null
+    },
+    {
+      "doi": "10.17487/RFC2104",
+      "crossrefDoi": "10.17487/rfc2104",
+      "title": "HMAC: Keyed-Hashing for Message Authentication",
+      "crossrefTitle": [
+        "HMAC: Keyed-Hashing for Message Authentication"
+      ],
+      "authors": [
+        "H. Krawczyk",
+        "M. Bellare",
+        "R. Canetti"
+      ],
+      "year": 1997,
+      "publisher": "RFC Editor",
+      "venue": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc2104",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC2104",
+      "catalogId": null,
+      "catalogRowAtCheck": null,
+      "catalogIdentityStatus": "Lookup pending: shared Sheets read quota prevented the catalog search; DOI metadata verified independently.",
+      "citation": "H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997."
+    }
+  ]
+}

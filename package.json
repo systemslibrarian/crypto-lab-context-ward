@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run reading:check && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "npm run check:vendor && npm run check:claims && vitest run",
     "check:vendor": "node tools/check-vendor.mjs",
@@ -13,7 +13,9 @@
     "verify:py": "python3 verification/verify.py fixtures",
     "test:a11y": "playwright test",
     "check:claims": "node tools/check-claims.mjs",
-    "check:fixtures": "npm run fixtures && git diff --exit-code -- fixtures"
+    "check:fixtures": "npm run fixtures && git diff --exit-code -- fixtures",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
