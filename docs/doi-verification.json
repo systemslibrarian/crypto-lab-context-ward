@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T13:09:02.017680+00:00",
+  "checkedUtc": "2026-12-22T01:22:55.098362+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -60,6 +60,63 @@
       "catalogId": "CL20103",
       "catalogRowAtCheck": 44903,
       "citation": "H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997."
+    },
+    {
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "crossrefDoi": "10.6028/nist.fips.180-4",
+      "title": "Secure Hash Standard (SHS)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "editors": [],
+      "year": 2015,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+      "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
+      "catalogId": "CL18621",
+      "checkedUtc": "2026-12-22T01:22:55.098342+00:00",
+      "catalogRowAtCheck": 43654,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T01:22:55.098361+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.17487/RFC8032",
+        "catalogId": "CL18623",
+        "catalogRowAtCheck": 43656,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The function reference for the signed envelopes."
+      },
+      {
+        "doi": "10.17487/RFC5869",
+        "catalogId": "CL18604",
+        "catalogRowAtCheck": 43637,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The extract-and-expand KDF used to derive purpose-specific keys."
+      },
+      {
+        "doi": "10.17487/RFC2104",
+        "catalogId": "CL20103",
+        "catalogRowAtCheck": 44903,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The keyed-hash authentication construction used with SHA-256."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.180-4",
+        "catalogId": "CL18621",
+        "catalogRowAtCheck": 43654,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Defines SHA-256, the digest used to bind segment content and history in the hash chain. Hashing alone does not identify an author or decide whether an agent should follow text; the HMAC, signature and application trust policy have separate roles."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four catalog selection of original construction papers and authoritative specifications for the components actually used. Bibliography-only work; scientific and rollout acceptance states unchanged."
 }

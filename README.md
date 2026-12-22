@@ -287,6 +287,7 @@ _"So whether you eat or drink or whatever you do, do it all for the glory of God
 - **Ed25519 signatures.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). The function reference for the signed envelopes.
 - **HKDF derivation.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The extract-and-expand KDF used to derive purpose-specific keys.
 - **HMAC construction.** H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997. [doi:10.17487/RFC2104](https://doi.org/10.17487/RFC2104). The keyed-hash authentication construction used with SHA-256.
+- **SHA-256 hash-chain component.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Defines SHA-256, the digest used to bind segment content and history in the hash chain. Hashing alone does not identify an author or decide whether an agent should follow text; the HMAC, signature and application trust policy have separate roles.
 
 <!-- END GENERATED FURTHER READING -->
 
