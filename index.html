@@ -48,16 +48,35 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction references and implementation specifications for the protocols used in this lab.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>Ed25519 signatures.</strong> S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8032</a>. The function reference for the signed envelopes.</li>
-      <li role="listitem"><strong>HKDF derivation.</strong> Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. The extract-and-expand KDF used to derive purpose-specific keys.</li>
-      <li role="listitem"><strong>HMAC construction.</strong> H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997. <a href="https://doi.org/10.17487/RFC2104" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC2104</a>. The keyed-hash authentication construction used with SHA-256.</li>
-      <li role="listitem"><strong>SHA-256 hash-chain component.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. Defines SHA-256, the digest used to bind segment content and history in the hash chain. Hashing alone does not identify an author or decide whether an agent should follow text; the HMAC, signature and application trust policy have separate roles.</li>
+      <li><strong>Secure audit logs on an untrusted machine.</strong> B. Schneier, J. Kelsey. Secure Audit Logs to Support Computer Forensics. ACM Transactions on Information and System Security 2(2), pp. 159–176, 1999. <a href="https://doi.org/10.1145/317087.317089" target="_blank" rel="noopener noreferrer">doi:10.1145/317087.317089</a>. A cheap method that makes log entries written before an untrusted logging machine is compromised impossible for the attacker to read, modify or destroy undetectably; the guarantee ends at the compromise, the same limit the compromised-host control in Act 6 shows for this lab&#39;s sealed transcript.</li>
+      <li><strong>Indirect prompt injection.</strong> K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, M. Fritz. Not What You&#39;ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. ACM Workshop on Artificial Intelligence and Security (AISec), pp. 79–90, 2023. <a href="https://doi.org/10.1145/3605764.3623985" target="_blank" rel="noopener noreferrer">doi:10.1145/3605764.3623985</a>. Shows that LLM-integrated applications blur data and instructions, so prompts planted in data retrieved at inference time can steer the application and control which APIs it calls; Acts 2, 3 and 8a are this attack arriving through a tool result, a runtime error and a fetched resource.</li>
+      <li><strong>Chat history tampering.</strong> C. Wei, Y. Zhao, Y. Gong, K. Chen, X. Lu, S. Zhu. Hidden in Plain Sight: Exploring Chat History Tampering in Interactive Language Models. arXiv:2405.20234, 2024. <a href="https://doi.org/10.48550/arxiv.2405.20234" target="_blank" rel="noopener noreferrer">doi:10.48550/arxiv.2405.20234</a>. Injects messages that a chat model reads as its own genuine conversation history, because the model cannot separate user input from the context it is given; Act 4&#39;s restored note, read back as the agent&#39;s own earlier conclusion, is the same failure.</li>
+      <li><strong>Malicious MCP servers and tools.</strong> H. Song, Y. Shen, W. Luo, L. Guo, T. Chen, J. Wang, B. Li, X. Zhang, J. Chen. Beyond the Protocol: Unveiling Attack Vectors in the Model Context Protocol (MCP) Ecosystem. IEEE Transactions on Software Engineering 52(8), pp. 2410–2426, 2026. <a href="https://doi.org/10.1109/tse.2026.3694876" target="_blank" rel="noopener noreferrer">doi:10.1109/tse.2026.3694876</a>. Evaluates four malicious-server attacks on MCP agents (tool poisoning, puppet, rug pull and exploitation via malicious external resources) and finds that users struggle to identify malicious servers; Act 8a is the external-resource case and Act 8b the hostile tool whose key the agent pinned.</li>
+      <li><strong>Ed25519 signatures.</strong> S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8032</a>. The function reference for the signed envelopes.</li>
+      <li><strong>HKDF derivation.</strong> Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. The extract-and-expand KDF used to derive purpose-specific keys.</li>
+      <li><strong>HMAC construction.</strong> H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997. <a href="https://doi.org/10.17487/RFC2104" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC2104</a>. The keyed-hash authentication construction used with SHA-256.</li>
+      <li><strong>SHA-256 hash-chain component.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. Defines SHA-256, the digest used to bind segment content and history in the hash chain. Hashing alone does not identify an author or decide whether an agent should follow text; the HMAC, signature and application trust policy have separate roles.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-attestation-gate/">Attestation Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-token-tell/">Token Tell</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-signed-bytes/">Signed Bytes</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-merkle-vault/">Merkle Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-mac-race/">MAC Race</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer">
       <p>

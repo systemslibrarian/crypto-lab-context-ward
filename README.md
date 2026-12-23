@@ -196,12 +196,6 @@ python3 -m pip install -r verification/requirements.txt
 python3 verification/verify.py
 ```
 
-## Related Demos
-
-Other Crypto Lab exhibits in the ATTACKS category, and the hash/signature
-primitives this one composes, are indexed at
-<https://crypto-lab.systemslibrarian.dev/>.
-
 ## Build & Verify
 
 ```sh
@@ -284,6 +278,12 @@ _"So whether you eat or drink or whatever you do, do it all for the glory of God
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Secure audit logs on an untrusted machine.** B. Schneier, J. Kelsey. Secure Audit Logs to Support Computer Forensics. ACM Transactions on Information and System Security 2(2), pp. 159–176, 1999. [doi:10.1145/317087.317089](https://doi.org/10.1145/317087.317089). A cheap method that makes log entries written before an untrusted logging machine is compromised impossible for the attacker to read, modify or destroy undetectably; the guarantee ends at the compromise, the same limit the compromised-host control in Act 6 shows for this lab's sealed transcript.
+- **Indirect prompt injection.** K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, M. Fritz. Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. ACM Workshop on Artificial Intelligence and Security (AISec), pp. 79–90, 2023. [doi:10.1145/3605764.3623985](https://doi.org/10.1145/3605764.3623985). Shows that LLM-integrated applications blur data and instructions, so prompts planted in data retrieved at inference time can steer the application and control which APIs it calls; Acts 2, 3 and 8a are this attack arriving through a tool result, a runtime error and a fetched resource.
+- **Chat history tampering.** C. Wei, Y. Zhao, Y. Gong, K. Chen, X. Lu, S. Zhu. Hidden in Plain Sight: Exploring Chat History Tampering in Interactive Language Models. arXiv:2405.20234, 2024. [doi:10.48550/arxiv.2405.20234](https://doi.org/10.48550/arxiv.2405.20234). Injects messages that a chat model reads as its own genuine conversation history, because the model cannot separate user input from the context it is given; Act 4's restored note, read back as the agent's own earlier conclusion, is the same failure.
+- **Malicious MCP servers and tools.** H. Song, Y. Shen, W. Luo, L. Guo, T. Chen, J. Wang, B. Li, X. Zhang, J. Chen. Beyond the Protocol: Unveiling Attack Vectors in the Model Context Protocol (MCP) Ecosystem. IEEE Transactions on Software Engineering 52(8), pp. 2410–2426, 2026. [doi:10.1109/tse.2026.3694876](https://doi.org/10.1109/tse.2026.3694876). Evaluates four malicious-server attacks on MCP agents (tool poisoning, puppet, rug pull and exploitation via malicious external resources) and finds that users struggle to identify malicious servers; Act 8a is the external-resource case and Act 8b the hostile tool whose key the agent pinned.
 - **Ed25519 signatures.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). The function reference for the signed envelopes.
 - **HKDF derivation.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The extract-and-expand KDF used to derive purpose-specific keys.
 - **HMAC construction.** H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997. [doi:10.17487/RFC2104](https://doi.org/10.17487/RFC2104). The keyed-hash authentication construction used with SHA-256.
@@ -292,3 +292,15 @@ _"So whether you eat or drink or whatever you do, do it all for the glory of God
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Attestation Gate](https://systemslibrarian.github.io/crypto-lab-attestation-gate/)
+- [Token Tell](https://systemslibrarian.github.io/crypto-lab-token-tell/)
+- [Signed Bytes](https://systemslibrarian.github.io/crypto-lab-signed-bytes/)
+- [Merkle Vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/)
+- [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/)
+
+<!-- END GENERATED RELATED DEMOS -->

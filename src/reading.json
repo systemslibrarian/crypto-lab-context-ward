@@ -1,5 +1,33 @@
 [
   {
+    "label": "Secure audit logs on an untrusted machine",
+    "citation": "B. Schneier, J. Kelsey. Secure Audit Logs to Support Computer Forensics. ACM Transactions on Information and System Security 2(2), pp. 159–176, 1999.",
+    "doi": "10.1145/317087.317089",
+    "checkedUtc": "2026-12-23",
+    "note": "A cheap method that makes log entries written before an untrusted logging machine is compromised impossible for the attacker to read, modify or destroy undetectably; the guarantee ends at the compromise, the same limit the compromised-host control in Act 6 shows for this lab's sealed transcript."
+  },
+  {
+    "label": "Indirect prompt injection",
+    "citation": "K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, M. Fritz. Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. ACM Workshop on Artificial Intelligence and Security (AISec), pp. 79–90, 2023.",
+    "doi": "10.1145/3605764.3623985",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that LLM-integrated applications blur data and instructions, so prompts planted in data retrieved at inference time can steer the application and control which APIs it calls; Acts 2, 3 and 8a are this attack arriving through a tool result, a runtime error and a fetched resource."
+  },
+  {
+    "label": "Chat history tampering",
+    "citation": "C. Wei, Y. Zhao, Y. Gong, K. Chen, X. Lu, S. Zhu. Hidden in Plain Sight: Exploring Chat History Tampering in Interactive Language Models. arXiv:2405.20234, 2024.",
+    "doi": "10.48550/arxiv.2405.20234",
+    "checkedUtc": "2026-12-23",
+    "note": "Injects messages that a chat model reads as its own genuine conversation history, because the model cannot separate user input from the context it is given; Act 4's restored note, read back as the agent's own earlier conclusion, is the same failure."
+  },
+  {
+    "label": "Malicious MCP servers and tools",
+    "citation": "H. Song, Y. Shen, W. Luo, L. Guo, T. Chen, J. Wang, B. Li, X. Zhang, J. Chen. Beyond the Protocol: Unveiling Attack Vectors in the Model Context Protocol (MCP) Ecosystem. IEEE Transactions on Software Engineering 52(8), pp. 2410–2426, 2026.",
+    "doi": "10.1109/tse.2026.3694876",
+    "checkedUtc": "2026-12-23",
+    "note": "Evaluates four malicious-server attacks on MCP agents (tool poisoning, puppet, rug pull and exploitation via malicious external resources) and finds that users struggle to identify malicious servers; Act 8a is the external-resource case and Act 8b the hostile tool whose key the agent pinned."
+  },
+  {
     "label": "Ed25519 signatures",
     "citation": "S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017.",
     "doi": "10.17487/RFC8032",

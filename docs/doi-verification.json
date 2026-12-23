@@ -78,6 +78,88 @@
       "checkedUtc": "2026-12-22T01:22:55.098342+00:00",
       "catalogRowAtCheck": 43654,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.1145/317087.317089",
+      "title": "Secure audit logs to support computer forensics",
+      "authors": [
+        "Bruce Schneier",
+        "John M. Kelsey"
+      ],
+      "year": 1999,
+      "venue": "ACM Transactions on Information and System Security",
+      "volume": "2",
+      "issue": "2",
+      "pages": "159–176",
+      "publisher": "Association for Computing Machinery",
+      "citation": "B. Schneier, J. Kelsey. Secure Audit Logs to Support Computer Forensics. ACM Transactions on Information and System Security 2(2), pp. 159–176, 1999.",
+      "catalogNote": "Not in the Master Catalog under this DOI. The catalog holds the 1998 conference version, \"Cryptographic Support for Secure Logs on Untrusted Machines\" (Schneier, Kelsey; CL14135), without a DOI; this journal version is cited for its DOI.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/317087.317089"
+    },
+    {
+      "doi": "10.1145/3605764.3623985",
+      "title": "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+      "authors": [
+        "Kai Greshake",
+        "Sahar Abdelnabi",
+        "Shailesh Mishra",
+        "Christoph Endres",
+        "Thorsten Holz",
+        "Mario Fritz"
+      ],
+      "year": 2023,
+      "venue": "ACM Workshop on Artificial Intelligence and Security (AISec)",
+      "pages": "79–90",
+      "publisher": "Association for Computing Machinery",
+      "citation": "K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, M. Fritz. Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. ACM Workshop on Artificial Intelligence and Security (AISec), pp. 79–90, 2023.",
+      "catalogNote": "Not in the Master Catalog; checked against OpenAlex alone.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3605764.3623985"
+    },
+    {
+      "doi": "10.48550/arxiv.2405.20234",
+      "title": "Hidden in Plain Sight: Exploring Chat History Tampering in Interactive Language Models",
+      "authors": [
+        "Cheng'an Wei",
+        "Yue Zhao",
+        "Yujia Gong",
+        "Kai Chen",
+        "Xiang Lu",
+        "Shenchen Zhu"
+      ],
+      "year": 2024,
+      "venue": "arXiv",
+      "publisher": "arXiv",
+      "citation": "C. Wei, Y. Zhao, Y. Gong, K. Chen, X. Lu, S. Zhu. Hidden in Plain Sight: Exploring Chat History Tampering in Interactive Language Models. arXiv:2405.20234, 2024.",
+      "catalogNote": "Not in the Master Catalog; checked against OpenAlex alone. OpenAlex lists no published version, so the arXiv DOI is cited. Earlier arXiv versions carried the title \"Context Injection Attacks on Large Language Models\" (docs/PRIOR-ART.md).",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arxiv.2405.20234"
+    },
+    {
+      "doi": "10.1109/tse.2026.3694876",
+      "title": "Beyond the Protocol: Unveiling Attack Vectors in the Model Context Protocol (MCP) Ecosystem",
+      "authors": [
+        "Hao Song",
+        "Yiming Shen",
+        "Wenxuan Luo",
+        "Lei Guo",
+        "Ting Chen",
+        "Jiashui Wang",
+        "Beibei Li",
+        "Xiaosong Zhang",
+        "Jiachi Chen"
+      ],
+      "year": 2026,
+      "venue": "IEEE Transactions on Software Engineering",
+      "volume": "52",
+      "issue": "8",
+      "pages": "2410–2426",
+      "publisher": "IEEE Computer Society",
+      "citation": "H. Song, Y. Shen, W. Luo, L. Guo, T. Chen, J. Wang, B. Li, X. Zhang, J. Chen. Beyond the Protocol: Unveiling Attack Vectors in the Model Context Protocol (MCP) Ecosystem. IEEE Transactions on Software Engineering 52(8), pp. 2410–2426, 2026.",
+      "catalogNote": "Not in the Master Catalog; checked against OpenAlex alone. The published IEEE TSE version is cited rather than the arXiv preprint 2506.02040 that docs/PRIOR-ART.md cites.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tse.2026.3694876"
     }
   ],
   "catalogSelection": {
@@ -115,6 +197,26 @@
         "catalogReviewStatusAtCheck": "Reviewed",
         "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
         "selectionReason": "Defines SHA-256, the digest used to bind segment content and history in the hash chain. Hashing alone does not identify an author or decide whether an agent should follow text; the HMAC, signature and application trust policy have separate roles."
+      },
+      {
+        "doi": "10.1145/317087.317089",
+        "identityStatus": "Title, year and first author checked against OpenAlex on 2026-12-23; Not in the Master Catalog under this DOI. The catalog holds the 1998 conference version, \"Cryptographic Support for Secure Logs on Untrusted Machines\" (Schneier, Kelsey; CL14135), without a DOI; this journal version is cited for its DOI.",
+        "selectionReason": "A cheap method that makes log entries written before an untrusted logging machine is compromised impossible for the attacker to read, modify or destroy undetectably; the guarantee ends at the compromise, the same limit the compromised-host control in Act 6 shows for this lab's sealed transcript."
+      },
+      {
+        "doi": "10.1145/3605764.3623985",
+        "identityStatus": "Title, year and first author checked against OpenAlex on 2026-12-23; Not in the Master Catalog; checked against OpenAlex alone.",
+        "selectionReason": "Shows that LLM-integrated applications blur data and instructions, so prompts planted in data retrieved at inference time can steer the application and control which APIs it calls; Acts 2, 3 and 8a are this attack arriving through a tool result, a runtime error and a fetched resource."
+      },
+      {
+        "doi": "10.48550/arxiv.2405.20234",
+        "identityStatus": "Title, year and first author checked against OpenAlex on 2026-12-23; Not in the Master Catalog; checked against OpenAlex alone. OpenAlex lists no published version, so the arXiv DOI is cited. Earlier arXiv versions carried the title \"Context Injection Attacks on Large Language Models\" (docs/PRIOR-ART.md).",
+        "selectionReason": "Injects messages that a chat model reads as its own genuine conversation history, because the model cannot separate user input from the context it is given; Act 4's restored note, read back as the agent's own earlier conclusion, is the same failure."
+      },
+      {
+        "doi": "10.1109/tse.2026.3694876",
+        "identityStatus": "Title, year and first author checked against OpenAlex on 2026-12-23; Not in the Master Catalog; checked against OpenAlex alone. The published IEEE TSE version is cited rather than the arXiv preprint 2506.02040 that docs/PRIOR-ART.md cites.",
+        "selectionReason": "Evaluates four malicious-server attacks on MCP agents (tool poisoning, puppet, rug pull and exploitation via malicious external resources) and finds that users struggle to identify malicious servers; Act 8a is the external-resource case and Act 8b the hostile tool whose key the agent pinned."
       }
     ]
   },
