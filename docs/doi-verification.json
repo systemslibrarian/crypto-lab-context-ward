@@ -201,7 +201,7 @@
       {
         "doi": "10.1145/317087.317089",
         "identityStatus": "Title, year and first author checked against OpenAlex on 2026-12-23; Not in the Master Catalog under this DOI. The catalog holds the 1998 conference version, \"Cryptographic Support for Secure Logs on Untrusted Machines\" (Schneier, Kelsey; CL14135), without a DOI; this journal version is cited for its DOI.",
-        "selectionReason": "A cheap method that makes log entries written before an untrusted logging machine is compromised impossible for the attacker to read, modify or destroy undetectably; the guarantee ends at the compromise, the same limit the compromised-host control in Act 6 shows for this lab's sealed transcript."
+        "selectionReason": "A computationally cheap method that makes the log entries an untrusted machine wrote before its compromise impossible for the attacker to read, and impossible to modify or destroy undetectably; contrast Act 6, where a compromised host that holds this lab's session key rewrites a segment that was already sealed and re-seals the chain from there."
       },
       {
         "doi": "10.1145/3605764.3623985",
@@ -211,7 +211,7 @@
       {
         "doi": "10.48550/arxiv.2405.20234",
         "identityStatus": "Title, year and first author checked against OpenAlex on 2026-12-23; Not in the Master Catalog; checked against OpenAlex alone. OpenAlex lists no published version, so the arXiv DOI is cited. Earlier arXiv versions carried the title \"Context Injection Attacks on Large Language Models\" (docs/PRIOR-ART.md).",
-        "selectionReason": "Injects messages that a chat model reads as its own genuine conversation history, because the model cannot separate user input from the context it is given; Act 4's restored note, read back as the agent's own earlier conclusion, is the same failure."
+        "selectionReason": "Injects messages that a chat model takes for genuine chat history, because the model cannot separate user input from the context it is given; Act 4's restored note, read back as the agent's own earlier conclusion, is the same failure."
       },
       {
         "doi": "10.1109/tse.2026.3694876",
