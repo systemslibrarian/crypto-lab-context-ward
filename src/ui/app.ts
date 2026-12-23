@@ -561,7 +561,13 @@ export async function mount(root: HTMLElement): Promise<void> {
   root.appendChild(disclosure())
   root.appendChild(threeQuestions())
 
-  const actPanel = el('section', { 'aria-labelledby': 'act-title' })
+  const tabId = (a: Act) => `act-tab-${a.id}`
+  const actPanel = el('section', {
+    id: 'act-panel',
+    class: 'ward-act-panel',
+    role: 'tabpanel',
+    'aria-labelledby': tabId(acts[0] as Act),
+  })
 
   // Depth toggle.
   const modeButtons: HTMLButtonElement[] = []
@@ -585,31 +591,68 @@ export async function mount(root: HTMLElement): Promise<void> {
   }
   root.appendChild(modeBar)
 
-  // Act picker.
-  const actButtons: HTMLButtonElement[] = []
-  const actBar = el('div', { class: 'ward-toolbar' }, [
-    el('span', { class: 'ward-toolbar-label' }, ['ACT:']),
-  ])
+  // The exhibit strip: one tab per act, numbered with the act's own label
+  // (01 to 07, then 08a and 08b). The number is aria-hidden, so each tab is
+  // named by the act's title alone; data-act carries the label for scripts.
+  const actTabs: HTMLButtonElement[] = []
+  const strip = el('div', { class: 'exhibit-strip', role: 'tablist', 'aria-label': 'Acts' })
+  const selectAct = (i: number): Promise<void> => {
+    state.actIndex = i
+    state.activeTamper = null
+    actTabs.forEach((t, j) => {
+      t.setAttribute('aria-selected', String(j === i))
+      t.setAttribute('tabindex', j === i ? '0' : '-1')
+    })
+    actPanel.setAttribute('aria-labelledby', tabId(acts[i] as Act))
+    return renderAct(actPanel, state)
+  }
   acts.forEach((a, i) => {
-    const btn = el(
+    const tab = el(
       'button',
       {
         type: 'button',
-        'aria-pressed': String(i === 0),
-        'aria-label': `Act ${a.label}: ${a.title}`,
+        role: 'tab',
+        id: tabId(a),
+        class: 'exhibit-strip-item',
+        'aria-selected': String(i === 0),
+        'aria-controls': 'act-panel',
+        tabindex: i === 0 ? '0' : '-1',
+        'data-act': a.label,
       },
-      [a.label],
+      [
+        el('span', { class: 'exhibit-strip-num', 'aria-hidden': 'true' }, [
+          a.label.replace(/^(\d)(?!\d)/, '0$1'),
+        ]),
+        ' ',
+        a.title,
+      ],
     )
-    btn.addEventListener('click', () => {
-      state.actIndex = i
-      state.activeTamper = null
-      for (const b of actButtons) b.setAttribute('aria-pressed', String(b === btn))
-      void renderAct(actPanel, state)
+    // A click shows the act and brings the panel's top to the top of the
+    // window, once the act has rendered, so its height is final.
+    tab.addEventListener('click', () => {
+      void selectAct(i).then(() => actPanel.scrollIntoView({ block: 'start' }))
     })
-    actButtons.push(btn)
-    actBar.appendChild(btn)
+    tab.addEventListener('keydown', (e) => {
+      const last = acts.length - 1
+      const next =
+        e.key === 'ArrowRight'
+          ? (i + 1) % acts.length
+          : e.key === 'ArrowLeft'
+            ? (i + last) % acts.length
+            : e.key === 'Home'
+              ? 0
+              : e.key === 'End'
+                ? last
+                : null
+      if (next === null) return
+      e.preventDefault()
+      ;(actTabs[next] as HTMLButtonElement).focus()
+      void selectAct(next)
+    })
+    actTabs.push(tab)
+    strip.appendChild(tab)
   })
-  root.appendChild(actBar)
+  root.appendChild(strip)
   root.appendChild(actPanel)
   root.appendChild(sourcesNote())
 

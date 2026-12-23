@@ -45,13 +45,17 @@ test.describe('accessibility', () => {
     await gotoWithReducedMotion(page)
     await waitForApp(page)
 
-    const actButtons = page.locator('#app .ward-toolbar').nth(1).locator('button')
-    const count = await actButtons.count()
+    // The acts are the tabs of the exhibit strip; data-act carries each act's
+    // label, since the visible number is aria-hidden and the tab is named by
+    // the act's title.
+    const actTabs = page.locator('#app .exhibit-strip [role="tab"]')
+    const count = await actTabs.count()
     expect(count).toBe(9)
 
     for (let i = 0; i < count; i++) {
-      const label = await actButtons.nth(i).textContent()
-      await actButtons.nth(i).click()
+      const label = await actTabs.nth(i).getAttribute('data-act')
+      await actTabs.nth(i).click()
+      await expect(actTabs.nth(i)).toHaveAttribute('aria-selected', 'true')
       await expect(page.locator('#app .ward-act-num')).toHaveText(`ACT ${label}`)
       await expect(page.locator('#app .ward-verdict')).toBeVisible()
       assertAxeClean(await runAxe(page), `act ${label}`)
@@ -83,7 +87,7 @@ test.describe('accessibility', () => {
     await waitForApp(page)
 
     // Act 6 carries the widest set, including the compromised-host control.
-    await page.getByRole('button', { name: 'Act 6:' }).click()
+    await page.getByRole('tab', { name: 'Provenance and integrity mechanisms' }).click()
     await expect(page.locator('#app .ward-act-num')).toHaveText('ACT 6')
 
     const tampers = page.locator('#app .ward-tampers button')

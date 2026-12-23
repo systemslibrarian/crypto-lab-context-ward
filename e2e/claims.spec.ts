@@ -105,7 +105,7 @@ async function rawTranscript(page: Page): Promise<{ segments: { envelope: RawEnv
 }
 
 async function selectAct(page: Page, label: string): Promise<void> {
-  await page.locator(`#app button[aria-label^="Act ${label}:"]`).click()
+  await page.locator(`#app .exhibit-strip [role="tab"][data-act="${label}"]`).click()
   await expect(page.locator('#app .ward-act-num')).toHaveText(`ACT ${label}`)
 }
 

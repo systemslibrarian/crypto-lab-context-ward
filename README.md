@@ -268,12 +268,6 @@ milliseconds in total; verification of a complete transcript is a handful of
 SHA-256 and HMAC calls plus one signature check per signed segment. The
 production bundle is roughly 46 kB of JavaScript and 12 kB of CSS before gzip.
 
----
-
-_One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite._
-
-_"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31_
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -304,3 +298,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+_One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite._
+
+_"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31_
