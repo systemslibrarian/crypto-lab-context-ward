@@ -1033,6 +1033,9 @@ body {
   border-radius: 10px;
   background: var(--panel);
 }
+/* The browser's own arrow. The shared panel draws one with gradients, and this lab's
+   gate accepts no text whose contrast axe cannot measure. */
+#challenge select { appearance: auto; background-image: none; }
 #challenge details { padding: .8rem 1rem; }
 #challenge #student-trace { max-height: 20rem; overflow-y: auto; }
 
