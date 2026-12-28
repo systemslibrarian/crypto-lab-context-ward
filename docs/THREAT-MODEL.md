@@ -87,9 +87,10 @@ they wrote. Act 6's compromised-host control does exactly this and produces a
 fully green panel.
 
 The one thing such an attacker cannot do is forge a **tool attestation** — they
-do not hold the tool's Ed25519 secret key. In the exhibit's control, downstream
-signatures are therefore dropped rather than forged, and their absence is the
-only residue. Ed25519 is where a real trust boundary is crossed; the HMAC layer
+do not hold the tool's Ed25519 secret key. In the exhibit's control, the signature
+of the rewritten segment is therefore dropped rather than forged, and its absence
+is the only residue. Tool signatures on other segments cover only their own
+segment, so they stay valid. Ed25519 is where a real trust boundary is crossed; the HMAC layer
 is bookkeeping by comparison, and useful only to the extent the bookkeeper is
 honest.
 

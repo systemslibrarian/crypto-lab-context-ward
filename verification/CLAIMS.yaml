@@ -269,16 +269,18 @@ threat_model:
     claim: >
       Ed25519 tool attestation is the only layer that survives a compromised
       host. A host attacker cannot forge a tool signature; in the exhibit's
-      control, downstream signatures are dropped rather than forged, and their
-      absence is the only residue.
+      control, the signature of the rewritten segment is dropped rather than
+      forged, and its absence is the only residue. Tool signatures on other
+      segments cover only their own segment, so they stay valid.
     confidence: high
-    implementation_provenance: src/tamper.ts drops rather than forges the downstream signature
+    implementation_provenance: src/tamper.ts drops rather than forges the signature of the rewritten segment
     code_anchor:
       file: src/tamper.ts
       snippet: |
-            if (i > index && s.sig) {
+          // attestation. A tool signature covers only its own segment and not the chain,
     evidence:
       - src/acts/acts.test.ts "mints a valid system seal AND cannot re-sign the tool attestation"
+      - src/acts/acts.test.ts "leaves the tool signature of a later segment valid"
 
   - id: THREAT-3
     claim: >

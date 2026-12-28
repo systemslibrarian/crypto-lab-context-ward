@@ -452,8 +452,8 @@ export async function buildActs(): Promise<Act[]> {
         lesson:
           'Every seal verifies. The attacker held K_session, derived K_system, wrote whatever they ' +
           'liked and re-sealed the chain forward. Role separation assumes a trusted host; it does ' +
-          'not survive one that is compromised. Notice the one thing they could not do: re-sign ' +
-          'the downstream tool attestation, which is now simply absent. Ed25519 is where a real ' +
+          'not survive one that is compromised. Notice the one thing they could not do: sign the new ' +
+          'text as the tool. The tool attestation of this segment is now simply absent. Ed25519 is where a real ' +
           'trust boundary is crossed.',
         apply: (t) =>
           forgeAsCompromisedHost(

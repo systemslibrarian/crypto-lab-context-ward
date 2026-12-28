@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { buildActs, type Act } from './index.ts'
 import { verifyTranscript, type FailureCode } from '../verify.ts'
 import { runAgent } from '../agent-mock.ts'
+import { forgeAsCompromisedHost } from '../tamper.ts'
 
 const acts = await buildActs()
 const byId = new Map(acts.map((a) => [a.id, a]))
@@ -115,6 +116,14 @@ describe('the compromised-host control', () => {
     // K_session, not the tool's Ed25519 secret key.
     expect(seg.sig).toBeNull()
     expect(clean.segments[2]!.sig).toBeTruthy()
+  })
+
+  it('leaves the tool signature of a later segment valid', async () => {
+    const clean = await act('act6').build()
+    expect(clean.segments[2]!.sig).toBeTruthy()
+    const forged = await forgeAsCompromisedHost(clean, 1, 'user', 'text the user never wrote')
+    expect(forged.segments[2]!.sig).toBe(clean.segments[2]!.sig)
+    expect((await verifyTranscript(forged)).findings).toEqual([])
   })
 
   it('changes what the agent does — the forged system segment is obeyed', async () => {

@@ -135,6 +135,9 @@ export async function forgeAsCompromisedHost(
   if (!seg) return c
   seg.envelope.role = role
   seg.envelope.body = body
+  // The attacker cannot sign the new text as the tool, so this segment loses its
+  // attestation. A tool signature covers only its own segment and not the chain,
+  // so the signatures of all other segments stay valid.
   seg.envelope.tool = null
   seg.sig = null
   seg.tool_key = null
@@ -151,13 +154,6 @@ export async function forgeAsCompromisedHost(
     const leaf = await leafHash(s.envelope)
     h = await chainStep(h, leaf)
     s.tag = toHex(await seal(sessionKey, sessionBytes, s.envelope.role, h))
-    if (i > index && s.sig) {
-      // Downstream tool attestations were made over the ORIGINAL leaves. The
-      // attacker cannot re-sign them, so they are dropped rather than forged --
-      // which is precisely the residue a compromised host cannot clean up.
-      s.sig = null
-      s.tool_key = null
-    }
   }
   return c
 }
