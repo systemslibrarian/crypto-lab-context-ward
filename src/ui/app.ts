@@ -653,6 +653,20 @@ export async function mount(root: HTMLElement): Promise<void> {
     strip.appendChild(tab)
   })
   root.appendChild(strip)
+  // A link, not a tab: the Challenge is not an act, and it stays on the page below them.
+  root.appendChild(
+    el('nav', { class: 'exhibit-strip', 'aria-label': 'Challenge' }, [
+      el('ol', { role: 'list' }, [
+        el('li', {}, [
+          el('a', { class: 'exhibit-strip-item', href: '#challenge' }, [
+            el('span', { class: 'exhibit-strip-num', 'aria-hidden': 'true' }, ['09']),
+            ' ',
+            'Challenge',
+          ]),
+        ]),
+      ]),
+    ]),
+  )
   root.appendChild(actPanel)
   root.appendChild(sourcesNote())
 

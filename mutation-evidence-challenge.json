@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-28T11:01:45.110Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "a92c4d52107eef9a0d7825e15da5e32a3e2294e0438ae0ca832da875c850f3a7",
+  "baselineArtifactSha256": "da0590e07dad05f74573196b1a217e62e5596749b1602e691ded2e08170331d4",
+  "restoredArtifactSha256": "da0590e07dad05f74573196b1a217e62e5596749b1602e691ded2e08170331d4",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "7841fc38a1926d589915d506c4b2c15959685066d0a24dbd83e5a8de25c53d0a",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/which-check-fails.ts",
+      "artifactSha256": "cc789eea39afc81b20bc0f7811bce5b3e5fbf76d7d0a6171e7710a8b30adedb8",
+      "failedTest": "is won in fresh games by asking three questions, and never when green checks mean a safe agent"
+    },
+    {
+      "name": "the agent knows every key",
+      "file": "src/challenge/which-check-fails.ts",
+      "artifactSha256": "dd54723152863a11302488d73a0952e30f48e03bc7f967982d07b5aae8abef80",
+      "failedTest": "reproduces every window that was worked out by hand, with real seals and signatures"
+    },
+    {
+      "name": "the old signature is not put back",
+      "file": "src/challenge/which-check-fails.ts",
+      "artifactSha256": "3912823266f1f140a2bbca5bfe88779d03f56d50fb5c4d3a664fc81d66b03b8b",
+      "failedTest": "reproduces every window that was worked out by hand, with real seals and signatures"
+    },
+    {
+      "name": "a failed seal stops the agent",
+      "file": "src/challenge/which-check-fails.ts",
+      "artifactSha256": "3cbe55c9e7678d217a9e3d7d396a54db67894952ac73c05ea1da31e1fb438603",
+      "failedTest": "reproduces every window that was worked out by hand, with real seals and signatures"
+    }
+  ],
+  "allKilled": true
+}

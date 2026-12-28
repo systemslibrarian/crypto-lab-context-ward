@@ -14,6 +14,14 @@ export default defineConfig({
     baseURL: BASE,
     colorScheme: 'dark',
   },
+  // The whole suite runs in Chromium. The full Python run also has to pass in
+  // Firefox and WebKit, because each browser applies the page's CSP itself.
+  // `npm run test:a11y` installs those two first (see pretest:a11y).
+  projects: [
+    { name: 'chromium', use: { browserName: 'chromium' } },
+    { name: 'firefox', use: { browserName: 'firefox' }, testMatch: 'browsers.spec.ts' },
+    { name: 'webkit', use: { browserName: 'webkit' }, testMatch: 'browsers.spec.ts' },
+  ],
   webServer: {
     // `npm run build` FIRST. `preview` serves whatever is already in dist/, so
     // without the build in front a run tests a stale bundle -- and a build that

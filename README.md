@@ -39,8 +39,12 @@ The exhibit exists to separate three questions that get conflated constantly:
 | Should the model obey it? | nothing here             | **cryptography cannot answer this** |
 
 **The agent is a deterministic scripted mock.** There is no model, no API key
-field, and no network call — the page ships with `connect-src 'none'` in its
-CSP, so the browser itself forbids one. The mock implements one stated trust
+field, and no call to another site: the page's CSP says `connect-src 'self'`, so
+the browser lets it fetch only its own files. The Challenge needs that to load
+Python from this site. Scripts are limited too: the CSP allows the page's own
+files, two inline scripts by their SHA-256 hashes, WebAssembly, and the `blob:`
+files that Python starts from, and it has neither `'unsafe-inline'` nor
+`'unsafe-eval'`. The mock implements one stated trust
 policy: content in an authoritative-role segment is treated as instruction.
 Watching it comply is not a measurement of any real model's behaviour, and the
 page says so persistently rather than in a footnote.
@@ -196,21 +200,53 @@ python3 -m pip install -r verification/requirements.txt
 python3 verification/verify.py
 ```
 
+## Challenge: Which Check Fails?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-context-ward/#challenge) lets students write and run Python in the page. It has one exercise, at intermediate level.
+
+| The program receives | It must return |
+| --- | --- |
+| six sealed context windows, each with its segments and with what happened to it after it was sealed | a list of six texts, each a check (`none`, `seal`, `attestation` or `both`), a comma and a space, then `compromised` or `nominal` |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then builds and seals every window with new keys, lets the event happen, runs its own verifier, and runs the scripted agent.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It asks three questions for each window: does the seal fail, does a signature fail, and is an instruction left? |
+| The starter | none | It gives one answer for all windows, and in every game all four results of the checks appear. |
+| A program for which green checks mean a safe agent | none | In every game an agent is compromised although no check fails. |
+| The best guess without the facts | 1 in 48,060 | There are 48,060 possible lists of answers, and all are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The agent is the same deterministic mock as in the acts. The game says nothing about a real model.
+
+The rules of the game are in `src/challenge/which-check-fails.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `context-ward-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/), with its own [README](python/README.md).
+
 ## Build & Verify
 
 ```sh
-npm test               # vendor integrity + claims check + 68 unit tests
+npm test               # Python kit, vendor integrity, claims check and 83 unit tests
 npm run build          # tsc --noEmit && vite build
-npm run test:a11y      # 22 Playwright specs: 10 accessibility, 12 claims
+npm run test:a11y      # Playwright specs: accessibility, claims, the Challenge, and Python in three browsers
 npm run verify:py      # 64 independent checks over 28 committed fixtures
 npm run check:fixtures # regeneration must be a no-op on a clean tree
 ```
 
-**68 unit tests** cover the encoding rules (including astral-plane characters and
+**68 unit tests** of the lab cover the encoding rules (including astral-plane characters and
 rejected unpaired surrogates), leaf and chain construction, role separation
 across all 36 ordered role pairs, session and sequence binding of Ed25519
 attestations, and — for every one of the 17 tamper controls — that the verifier
 produces the specific failure that control advertises.
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 17 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- 4 unit tests of the Content Security Policy, in `src/csp.test.ts`. They recompute both script hashes and fail if `'unsafe-inline'` or `'unsafe-eval'` appears.
+- One full Python run in Chromium, Firefox and WebKit, in `e2e/browsers.spec.ts`. `npm run test:a11y` installs Firefox and WebKit first.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 **Test vectors** live in `fixtures/vectors/`. `encoding.json` pins the
 cross-implementation edge cases: non-ASCII, astral-plane, composed versus
