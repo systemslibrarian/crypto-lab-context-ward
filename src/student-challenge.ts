@@ -3,7 +3,12 @@ import solution from '../python/solutions/which_check_fails.py?raw';
 import { mountScenarioPanel } from './challenge/panel';
 import { createWhichCheckFailsGame } from './challenge/which-check-fails';
 
-export function mountContextWardChallenge(panel: HTMLElement): void {
+export function mountContextWardChallenge(panel: HTMLElement, showFullLab: () => Promise<void>): void {
+  // The Challenge belongs to Full lab, so every link to it opens Full lab. That draws the act above
+  // the panel again, and longer, so the panel comes back to the top once the act is there.
+  const reveal = (): void => {
+    void showFullLab().then(() => panel.scrollIntoView({ block: 'start' }));
+  };
   mountScenarioPanel(panel, {
     lab: 'context-ward',
     level: 'Intermediate',
@@ -60,5 +65,5 @@ export function mountContextWardChallenge(panel: HTMLElement): void {
       ],
       handIn: 'Hand in your program, the exported results and your answers to the last two steps.',
     },
-  });
+  }, reveal);
 }

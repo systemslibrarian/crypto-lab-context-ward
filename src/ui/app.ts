@@ -547,7 +547,12 @@ async function rawSection(t: Transcript): Promise<HTMLElement> {
 // Bootstrap
 // ---------------------------------------------------------------------------
 
-export async function mount(root: HTMLElement): Promise<void> {
+export interface MountedLab {
+  /** Switch the depth to Full lab, if it is not there yet, and wait until the act is drawn. */
+  readonly showFullLab: () => Promise<void>
+}
+
+export async function mount(root: HTMLElement): Promise<MountedLab> {
   const acts = await buildActs()
   const state: State = {
     acts,
@@ -574,18 +579,23 @@ export async function mount(root: HTMLElement): Promise<void> {
   const modeBar = el('div', { class: 'ward-toolbar' }, [
     el('span', { class: 'ward-toolbar-label' }, ['DEPTH:']),
   ])
+  let drawn: Promise<void> = Promise.resolve()
+  const setMode = (mode: Mode): Promise<void> => {
+    state.mode = mode
+    for (const b of modeButtons) b.setAttribute('aria-pressed', String(b.id === `mode-${mode}`))
+    drawn = renderAct(actPanel, state)
+    return drawn
+  }
   for (const [mode, label] of [
     ['demo', 'Demo'],
     ['lab', 'Full lab'],
   ] as const) {
-    const btn = el('button', { type: 'button', 'aria-pressed': String(state.mode === mode) }, [
-      label,
-    ])
-    btn.addEventListener('click', () => {
-      state.mode = mode
-      for (const b of modeButtons) b.setAttribute('aria-pressed', String(b === btn))
-      void renderAct(actPanel, state)
-    })
+    const btn = el(
+      'button',
+      { type: 'button', id: `mode-${mode}`, 'aria-pressed': String(state.mode === mode) },
+      [label],
+    )
+    btn.addEventListener('click', () => void setMode(mode))
     modeButtons.push(btn)
     modeBar.appendChild(btn)
   }
@@ -671,4 +681,8 @@ export async function mount(root: HTMLElement): Promise<void> {
   root.appendChild(sourcesNote())
 
   await renderAct(actPanel, state)
+
+  return {
+    showFullLab: () => (state.mode === 'lab' ? drawn : setMode('lab')),
+  }
 }

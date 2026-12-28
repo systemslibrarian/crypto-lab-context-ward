@@ -92,7 +92,8 @@ avoid.
 
 Two depths throughout: **Demo** for the guided acts, **Full lab** for the
 byte-level envelope inspector, the `enc()` breakdown showing the exact bytes
-that get hashed, and the raw sealed transcript.
+that get hashed, and the raw sealed transcript. Links to the Challenge open
+Full lab.
 
 ## When to Use It
 
@@ -243,7 +244,7 @@ The Challenge adds:
 
 - 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
 - 17 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
-- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- 14 browser tests of the panel, most of them with real Python in the page, with an axe check of the finished panel at three widths.
 - 4 unit tests of the Content Security Policy, in `src/csp.test.ts`. They recompute both script hashes and fail if `'unsafe-inline'` or `'unsafe-eval'` appears.
 - One full Python run in Chromium, Firefox and WebKit, in `e2e/browsers.spec.ts`. `npm run test:a11y` installs Firefox and WebKit first.
 - `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.

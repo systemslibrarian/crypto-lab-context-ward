@@ -53,6 +53,52 @@ test.describe('Python Challenge, this lab', () => {
     await expect(page.locator('#student-python-reference')).toContainText('predict(scenario) returns a list of 6 texts');
   });
 
+  test('every link to the Challenge opens it in Full lab, from either depth', async ({ page }) => {
+    const depth = (name: string) => page.getByRole('button', { name, exact: true });
+    const opened = async (route: string) => {
+      await expect(page, route).toHaveURL(/#challenge$/);
+      await expect(depth('Full lab'), route).toHaveAttribute('aria-pressed', 'true');
+      await expect(depth('Demo'), route).toHaveAttribute('aria-pressed', 'false');
+      await expect(page.getByText('FULL LAB — RAW SEALED TRANSCRIPT'), route).toBeAttached();
+      await expect(page.locator('#challenge h2').first(), route).toBeInViewport();
+    };
+
+    await page.goto('./');
+    await expect(depth('Demo')).toHaveAttribute('aria-pressed', 'true');
+    // A new link to the Challenge fails here until it is tried below.
+    expect(await page.locator('a[href*="#"]').evaluateAll((links) => links
+      .filter((link) => /#(challenge|student-adversary|attack-challenge|share=.*)$/.test((link as HTMLAnchorElement).href))
+      .map((link) => link.closest('.challenge-callout, .exhibit-strip')?.className ?? link.outerHTML),
+    )).toEqual(['challenge-callout', 'exhibit-strip']);
+
+    for (const anchor of ['challenge', 'student-adversary', 'attack-challenge']) {
+      await page.goto('about:blank');
+      await page.goto(`./#${anchor}`);
+      await opened(`a direct visit to #${anchor}`);
+    }
+    for (const from of ['Demo', 'Full lab']) {
+      for (const link of ['.challenge-callout a', '.exhibit-strip a[href="#challenge"]']) {
+        await page.goto('about:blank');
+        await page.goto('./');
+        await depth(from).click();
+        await page.locator(link).click();
+        await opened(`${link} from ${from}`);
+      }
+      for (const anchor of ['challenge', 'student-adversary', 'attack-challenge']) {
+        await page.goto('about:blank');
+        await page.goto('./');
+        await depth(from).click();
+        await page.evaluate((hash) => { location.hash = hash; }, anchor);
+        await opened(`#${anchor} from ${from}`);
+      }
+    }
+    // The address already ends in #challenge now, so this click changes nothing in it.
+    await depth('Demo').click();
+    await expect(depth('Demo')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('.challenge-callout a').click();
+    await opened('the callout for the second time');
+  });
+
   test('the strip ends with the Challenge', async ({ page }) => {
     await page.goto('./');
     await page.locator('.exhibit-strip-item').last().click();
