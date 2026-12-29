@@ -163,7 +163,7 @@ test.describe('Python Challenge', () => {
     }, LAB.reading)).toEqual({ count: 1, footer: true, reading: true });
     // The reading list keeps every entry that it had. Later additions are welcome.
     expect(await page.locator(`${LAB.reading} li`).count()).toBeGreaterThanOrEqual(LAB.readingItems);
-    await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.10.1');
+    await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.28.1');
     await expect(page.locator('#challenge')).toHaveAttribute('data-pyodide-version', '314.0.8');
     expect(
       await page.locator('[data-challenge-part]').evaluateAll((nodes) =>
@@ -282,6 +282,40 @@ test.describe('Python Challenge', () => {
       expect(requested.some((request) => request.includes('/pyodide/'))).toBe(false);
       await other.close();
     }
+  });
+
+  test('a shared link opened while the lab is already open loads its program, never over your own, and never runs it', async ({ page, context }) => {
+    const maker = await context.newPage();
+    await maker.goto('./#challenge');
+    await maker.locator('#student-code').fill(FIRST.control);
+    await maker.locator('#student-share').click();
+    const link = new URL(await maker.locator('#student-share-link').inputValue()).hash;
+    await maker.close();
+    const open = (hash: string) => page.evaluate((next) => { location.hash = next; }, hash);
+
+    await page.goto('.');
+    await page.getByRole('button', { name: 'Demo', exact: true }).click();
+    await open(link);
+    await expect(page.locator('#student-code')).toHaveValue(FIRST.control);
+    await expect(page.locator('#student-share-status')).toContainText('It has not been run');
+    await expect(page.locator('#student-share-status')).toBeInViewport();
+    await expect(page.getByRole('button', { name: 'Full lab', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#student-attempted')).toHaveText('0');
+
+    const mine = `${FIRST.starter}\n# my own line\n`;
+    await page.goto('./#challenge');
+    await page.locator('#student-code').fill(mine);
+    await open(link);
+    await expect(page.locator('#student-share-status')).toContainText('Your own program is still in the editor');
+    await expect(page.locator('#student-share-status')).toBeInViewport();
+    await expect(page.locator('#student-code')).toHaveValue(mine);
+    await open('#share=not-really-base64!!');
+    await expect(page.locator('#student-share-status')).toContainText('damaged');
+    await expect(page.locator('#student-code')).toHaveValue(mine);
+    await open(link);
+    await page.locator('#student-share-load').click();
+    await expect(page.locator('#student-code')).toHaveValue(FIRST.control);
+    await expect(page.locator('#student-attempted')).toHaveText('0');
   });
 
   for (const [name, width] of [['desktop', 1280], ['phone', 380], ['small phone', 320]] as const) {

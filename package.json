@@ -25,7 +25,7 @@
     "@playwright/test": "^1.66.1",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^26.6.12",
-    "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#06889b7e43880db5c1a7498f6bf4465591a86945",
+    "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b34e766076c3bcfa14baa18bb69bde9161f7dd6c",
     "js-yaml": "^5.6.1",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
